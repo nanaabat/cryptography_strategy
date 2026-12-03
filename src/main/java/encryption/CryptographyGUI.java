@@ -276,10 +276,14 @@ public class CryptographyGUI extends JPanel {
      * @param args None required
      */
     public static void main(String[] args) {
-        JFrame frame = new JFrame();
-        frame.getContentPane().add(new CryptographyGUI());
-        frame.pack();
-        frame.setVisible(true);
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Cryptography");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.getContentPane().add(new CryptographyGUI());
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
     }
 
 }
